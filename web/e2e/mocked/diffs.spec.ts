@@ -107,6 +107,43 @@ test.describe('diffs page', () => {
 		await expect(page.getByText('color: blue').filter({ visible: true })).toBeVisible();
 	});
 
+	// People paste ArgoCD's output into bug reports. Asserted as a real
+	// selection rather than a CSS class: the pane once inherited select-none
+	// from Flowbite's SplitPane, and nothing on the pane itself said so.
+	test.describe('copying out of the detail pane', () => {
+		const selectedText = (page: import('@playwright/test').Page) =>
+			page.evaluate(() => window.getSelection()?.toString() ?? '');
+
+		test('the diff can be selected', async ({ page }) => {
+			const line = page.getByText('color: green').filter({ visible: true }).first();
+			await line.click({ clickCount: 3 });
+
+			expect(await selectedText(page)).toContain('color: green');
+		});
+
+		test('the manifests can be selected', async ({ page }) => {
+			await page.getByRole('tab', { name: 'Live manifests' }).click();
+			const line = page.getByText('color: blue').filter({ visible: true }).first();
+			await line.click({ clickCount: 3 });
+
+			expect(await selectedText(page)).toContain('color: blue');
+		});
+
+		test("ArgoCD's manifest generation error can be selected", async ({ page }) => {
+			const error = 'rpc error: code = Unknown desc = revision not found';
+			await page.route('**/api/argocd/*/applications/*/diffs', (route) =>
+				route.fulfill({ json: { ...diffFixture, manifestGenerationError: error } })
+			);
+			await page.reload();
+
+			const message = page.getByText(error);
+			await expect(message).toBeVisible();
+			await message.click({ clickCount: 3 });
+
+			expect(await selectedText(page)).toContain(error);
+		});
+	});
+
 	test('filtering the sidebar by name narrows the list', async ({ page }) => {
 		await expect(page.getByRole('button', { name: /gateway/ })).toBeVisible();
 
