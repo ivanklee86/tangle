@@ -353,7 +353,14 @@
 			{/if}
 		</Pane>
 
-		<Pane class="min-h-0">
+		<!--
+			select-text: Flowbite's SplitPane puts select-none on its root, which
+			every pane inherits. The detail pane holds ArgoCD errors and
+			manifests that people copy into bug reports, so it has to stay
+			selectable. Dragging the divider still can't select text: the
+			divider's mousedown is prevented.
+		-->
+		<Pane class="min-h-0 select-text">
 			{#if selected}
 				<!--
 					Keyed on the selection so the detail pane's tab state resets
