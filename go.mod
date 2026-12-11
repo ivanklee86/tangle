@@ -12,7 +12,7 @@ require (
 	github.com/go-chi/httplog/v3 v3.5.0
 	github.com/google/uuid v1.6.1-0.20241114170450-2d3c2a9cc518
 	github.com/hellofresh/health-go/v5 v5.5.5
-	github.com/jedib0t/go-pretty/v6 v6.9.3
+	github.com/jedib0t/go-pretty/v6 v6.9.4
 	github.com/joho/godotenv v1.5.1
 	github.com/knadh/koanf/parsers/yaml v1.1.1
 	github.com/knadh/koanf/providers/env/v2 v2.0.2
