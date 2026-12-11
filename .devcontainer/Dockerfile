@@ -30,7 +30,7 @@ COPY --from=quay.io/argoproj/argocd:v3.6.4 /usr/local/bin/argocd /usr/local/bin
 # npx runs as root here but HOME is still /home/vscode, so its default cache
 # would leave a root-owned ~/.npm that breaks every later `npm ci` as vscode.
 # Point it at a throwaway cache instead.
-ARG PLAYWRIGHT_VERSION=1.65.1 # npm/playwright
+ARG PLAYWRIGHT_VERSION=1.65.2 # npm/playwright
 RUN npm_config_cache=/tmp/npm-cache npx --yes playwright@${PLAYWRIGHT_VERSION} install chromium chromium-headless-shell && \
     rm -rf /tmp/npm-cache && \
     apt-get update && apt-get install -y --no-install-recommends \
