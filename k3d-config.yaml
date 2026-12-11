@@ -4,7 +4,7 @@ servers: 1
 agents: 1
 # Pinned (Renovate tracks it via a regex manager) instead of inheriting k3d's built-in default,
 # which moves whenever k3d is bumped. See docs/adrs/0031-pin-k3s-version.md.
-image: rancher/k3s:v1.37.2-k3s1
+image: rancher/k3s:v1.37.3-k3s1
 ports:
   - port: 8080:80
     nodeFilters:
