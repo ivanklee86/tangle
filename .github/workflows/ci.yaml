@@ -212,7 +212,7 @@ jobs:
       with:
         python-version: '3.15'
     - name: Install uv
-      uses: astral-sh/setup-uv@v10.4.0
+      uses: astral-sh/setup-uv@v10.4.2
     - name: Install Task
       uses: ./.github/actions/setup-task
     - name: Install dependencies
@@ -241,7 +241,7 @@ jobs:
       env:
         SKIP: web-lint
       with:
-        prek-version: v0.5.12
+        prek-version: v0.6.0
 
   e2e:
     # See the go job — pins the check name against the runner label.
