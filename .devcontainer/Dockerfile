@@ -53,4 +53,4 @@ ENV UV_LINK_MODE=copy
 
 # Go extras not in the central go image
 RUN go install github.com/air-verse/air@v1.68.0 && \
-    go install github.com/go-swagger/go-swagger/cmd/swagger@v0.37.0
+    go install github.com/go-swagger/go-swagger/cmd/swagger@v0.38.0
