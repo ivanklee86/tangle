@@ -237,11 +237,11 @@ jobs:
     - name: Run pre-commit hooks via prek
       # web-lint stays skipped here, same as it always was under
       # pre-commit.ci's `ci: skip:` — see .pre-commit-config.yaml's comment.
-      uses: j178/prek-action@ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2 # v3.1.2
+      uses: j178/prek-action@a823005f58e444f53aa44082571ac2cc45c38a87 # v3.1.3
       env:
         SKIP: web-lint
       with:
-        prek-version: v0.6.1
+        prek-version: v0.6.2
 
   e2e:
     # See the go job — pins the check name against the runner label.
